@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZATCA Invoice Viewer</title>
+  <meta name="description" content="Open a ZATCA (Fatoora) e-invoice XML and see it as a readable invoice: seller, buyer, line items, VAT, totals and the decoded QR code. Runs entirely in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 8h14v2H9zm0 5h14v2H9zm0 5h9v2H9z' fill='white'/></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>ZATCA Invoice Viewer</h1>
+        <p class="tagline">Read Fatoora e-invoice XML like a human</p>
+      </div>
+    </div>
+    <nav class="actions">
+      <label class="btn primary">
+        Open XML
+        <input id="file-input" type="file" accept=".xml,text/xml,application/xml,.txt,.json" hidden>
+      </label>
+      <button class="btn" id="paste-btn" type="button">Paste</button>
+      <select class="btn" id="sample-select" aria-label="Load a sample invoice">
+        <option value="">Samples…</option>
+        <option value="samples/standard-invoice.xml">Standard tax invoice</option>
+        <option value="samples/simplified-invoice.xml">Simplified tax invoice</option>
+        <option value="samples/standard-credit-note.xml">Credit note</option>
+        <option value="samples/document-level-charge.xml">Invoice with a document-level charge</option>
+        <option value="samples/advance-payment-usd.xml">Advance payment, USD</option>
+        <option value="samples/exempt-invoice.xml">Exempt and zero-rated items</option>
+        <option value="samples/export-invoice.xml">Export invoice</option>
+      </select>
+      <button class="btn" id="print-btn" type="button" hidden>Print</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="empty" class="dropzone">
+      <div class="dropzone-inner">
+        <div class="drop-icon" aria-hidden="true"></div>
+        <h2>Drop a ZATCA invoice XML here</h2>
+        <p>or <label class="link">choose a file<input id="file-input-2" type="file" accept=".xml,text/xml,application/xml,.txt,.json" hidden></label>, paste the XML, or open one of the samples.</p>
+        <p class="hint">Standard and simplified invoices, credit and debit notes. Base64 from the ZATCA API (<code>clearedInvoice</code>) works too.</p>
+        <p class="privacy">Your file never leaves this device. Everything is processed in the browser.</p>
+      </div>
+    </section>
+    <div id="error" class="card error" hidden></div>
+    <div id="result" hidden></div>
+  </main>
+
+  <dialog id="paste-dialog">
+    <form method="dialog">
+      <h2>Paste invoice XML</h2>
+      <textarea id="paste-text" spellcheck="false" placeholder="&lt;Invoice xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:Invoice-2&quot; …"></textarea>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" type="submit">Cancel</button>
+        <button class="btn primary" value="ok" type="submit" id="paste-ok">Show invoice</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="drop-overlay" hidden><div>Drop to open</div></div>
+
+  <footer class="footer">
+    <span>Files are processed locally and never uploaded.</span>
+    <span>The checks are arithmetic only. This is not an official ZATCA validator.</span>
+    <a href="https://github.com/sevaske/zatca-invoice-viewer">Source on GitHub</a>
+  </footer>
+
+  <script src="assets/qr.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
